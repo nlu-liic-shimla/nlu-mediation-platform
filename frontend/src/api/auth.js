@@ -1,4 +1,5 @@
 import client from "./client";
+import { clearSessionAuth } from "../utils/auth";
 
 export const login = async (email, password) => {
   const response = await client.post("/api/v1/auth/login", { email, password });
@@ -6,6 +7,9 @@ export const login = async (email, password) => {
 
   // Role is inside the JWT — decode it
   const payload = JSON.parse(atob(access_token.split(".")[1]));
+
+  // Ensure any prior invitation session in this tab does not shadow the new login
+  clearSessionAuth();
 
   localStorage.setItem("nlu_token", access_token);
   localStorage.setItem("nlu_role", payload.role);

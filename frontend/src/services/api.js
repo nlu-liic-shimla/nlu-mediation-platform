@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { getAuthToken, clearActiveAuth } from '../utils/auth'
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL + '/api/v1',
@@ -182,7 +183,7 @@ const generateJSMediatorPDF = async (caseId) => {
 
 // Attach token and handle mock responses
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('nlu_token')
+  const token = getAuthToken()
   if (token) config.headers.Authorization = `Bearer ${token}`
 
   // Dev mode simulation: Intercept and mock settlement/proposal requests if local status exists
@@ -294,8 +295,7 @@ api.interceptors.response.use(
       err.config?.url?.includes('/auth/register')
 
     if (err.response?.status === 401 && !isAuthEndpoint) {
-      localStorage.removeItem('nlu_token')
-      localStorage.removeItem('nlu_role')
+      clearActiveAuth()
       window.location.href = '/auth/login'
     }
     return Promise.reject(err)
