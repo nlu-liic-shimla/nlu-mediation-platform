@@ -36,11 +36,30 @@ export function clearSessionAuth() {
   sessionStorage.removeItem('nlu_case_role')
 }
 
+export function clearLocalAuth() {
+  localStorage.removeItem('nlu_token')
+  localStorage.removeItem('nlu_role')
+  localStorage.removeItem('nlu_user')
+  localStorage.removeItem('nlu_case_role')
+}
+
 /**
  * Returns true when the CURRENT tab is running a session-scoped party session
  * (i.e. the token was set via invitation accept, not via the normal login page).
  */
 export function isInvitationSession() {
   return !!sessionStorage.getItem('nlu_token')
+}
+
+/**
+ * Clear only the active session scope for this tab so signing out or hitting a
+ * 401 in an invitation tab never logs out a mediator session in other tabs.
+ */
+export function clearActiveAuth() {
+  if (isInvitationSession()) {
+    clearSessionAuth()
+  } else {
+    clearLocalAuth()
+  }
 }
 

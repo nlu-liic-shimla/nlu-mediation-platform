@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import ThemeToggle from '../../components/ui/ThemeToggle'
 import client from '../../services/api'
 import AnalysisStatusBanner from '../../components/party/AnalysisStatusBanner'
-import { getAuthUser } from '../../utils/auth'
+import { getAuthUser, clearActiveAuth } from '../../utils/auth'
 import {
   Scale, LayoutDashboard, FilePlus, 
   FileText, CheckSquare, Bell, ChevronRight,
@@ -163,14 +163,7 @@ export default function Dashboard() {
   }, [])
 
   const handleSignOut = () => {
-    sessionStorage.removeItem('nlu_token')
-    sessionStorage.removeItem('nlu_role')
-    sessionStorage.removeItem('nlu_user')
-    sessionStorage.removeItem('nlu_case_role')
-    localStorage.removeItem('nlu_token')
-    localStorage.removeItem('nlu_role')
-    localStorage.removeItem('nlu_user')
-    localStorage.removeItem('nlu_case_role')
+    clearActiveAuth()
     navigate('/auth/login')
   }
 
